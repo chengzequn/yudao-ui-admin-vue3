@@ -2,7 +2,7 @@
  * 表格组件（widgetTable）的树形行、树图（widgetTree）的节点：按「节点编号字段」「父节点字段」把平铺的行排成先序展开的树。
  * 规则沿用已评审的可行性样例（table-tree-feasibility.md、front-run/tree/candidate.mjs）：
  * - 两个字段都配置了才开启；键统一转成去首尾空格的字符串比较，6 与 '6' 是同一节点
- * - 父节点为 null、undefined、空串或 0 时为根（0 是芋道表的根约定，如 system_dept.parent_id）
+ * - 父节点为 null、undefined、空串或 0 时为根（0 是哈希表的根约定，如 system_dept.parent_id）
  * - 根和兄弟保持数据集原顺序，不另排序（需要排序由 SQL 控制）
  * - 缺父的行升为根；自指当根；从任何根都到不了的环，取环上按输入顺序的第一个节点断开当根，
  *   挂在环下的节点（不在环上）随子树显示、不升为根；都不丢行、不死循环

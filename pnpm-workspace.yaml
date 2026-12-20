@@ -1,6 +1,11 @@
 packages:
   - .
 
+# 沙箱环境下跳过 packageManager 自动切换，避免读取 pnpm store 的 junction 报错
+pmOnFail: ignore
+# 使用 hoisted 布局，避免 node_modules 中的 junction 无法被沙箱内的 Node 遍历
+nodeLinker: hoisted
+
 catalog:
   element-plus: '2.14.4'
   rimraf: '^6.1.3'

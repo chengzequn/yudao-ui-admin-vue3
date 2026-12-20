@@ -36,7 +36,7 @@ onActivated(() => {
   <DocAlert title="AI 短剧制作" url="https://doc.iocoder.cn/ai/drama/" />
 
   <ContentWrap>
-    <!-- 「新建项目」「短剧市场」在我的项目的查询操作区，与芋道其它列表的新增入口一致 -->
+    <!-- 「新建项目」「短剧市场」在我的项目的查询操作区，与哈希其它列表的新增入口一致 -->
     <DramaProjectMyList
       ref="myListRef"
       @edit="handleForm"

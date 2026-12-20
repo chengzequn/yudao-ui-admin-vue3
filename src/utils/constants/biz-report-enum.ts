@@ -96,7 +96,7 @@ export type AjDashboardFitMode = (typeof AJ_DASHBOARD_FIT_MODE)[keyof typeof AJ_
 export const AJ_EXCEL_EXPORT_TYPE = {
   EXCEL: 'excel',
   PDF: 'pdf',
-  WORD: 'word' // 芋道新增：导出 Word（docx），源没有
+  WORD: 'word' // 哈希新增：导出 Word（docx），源没有
 } as const
 
 /** Excel 查看设置：查询参数的控件类型（上游跟进 UP-F01） */

@@ -34,9 +34,9 @@ export default defineComponent({
   props: {
     pageSize: { type: Number, default: 10 },
     currentPage: { type: Number, default: 1 },
-    // 是否多选（芋道原有能力，源列中已有 selection 列时不重复生成）
+    // 是否多选（哈希原有能力，源列中已有 selection 列时不重复生成）
     selection: { type: Boolean, default: false },
-    // 是否展开行（芋道原有能力，使用 expand 插槽；源列中已有 expand 列时不重复生成）
+    // 是否展开行（哈希原有能力，使用 expand 插槽；源列中已有 expand 列时不重复生成）
     expand: { type: Boolean, default: false },
     // 是否展示表格的工具栏
     showAction: { type: Boolean, default: false },
@@ -63,13 +63,13 @@ export default defineComponent({
     loading: { type: Boolean, default: false },
     // 是否叠加索引
     reserveIndex: { type: Boolean, default: false },
-    // 对齐方式（芋道默认 center）
+    // 对齐方式（哈希默认 center）
     align: {
       type: String,
       default: 'center',
       validator: (v: string) => ['left', 'center', 'right'].includes(v)
     },
-    // 表头对齐方式（芋道默认 center）
+    // 表头对齐方式（哈希默认 center）
     headerAlign: {
       type: String,
       default: 'center',
@@ -242,7 +242,7 @@ export default defineComponent({
   setup(props, { attrs, emit, slots, expose }) {
     const elTableRef = ref<TableInstance>()
 
-    // 注册：第二个参数为实际的 ElTable 实例，与芋道 useTable 的 register 一致
+    // 注册：第二个参数为实际的 ElTable 实例，与哈希 useTable 的 register 一致
     onMounted(() => {
       const tableRef = unref(elTableRef)
       emit('register', tableRef?.$parent, elTableRef.value)
@@ -648,7 +648,7 @@ export default defineComponent({
       )
     }
 
-    /** 展开列：内容优先 column.slots.default，其次芋道原有的 expand 插槽 */
+    /** 展开列：内容优先 column.slots.default，其次哈希原有的 expand 插槽 */
     function renderExpandColumn(v: TableColumn = { field: '', type: 'expand' }) {
       const { align, headerAlign } = unref(getProps)
       return (

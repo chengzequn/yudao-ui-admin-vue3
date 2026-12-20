@@ -7,5 +7,5 @@ export interface ContextMenuSchema {
   command?: (item: ContextMenuSchema) => void
 }
 
-// 芋道原有的小写名称，保留为兼容别名
+// 哈希原有的小写名称，保留为兼容别名
 export type contextMenuSchema = ContextMenuSchema
